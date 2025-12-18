@@ -6,6 +6,7 @@ import com.example.movie_booking_service.dto.BookingResponse;
 import com.example.movie_booking_service.entity.Booking;
 import com.example.movie_booking_service.entity.Seat;
 import com.example.movie_booking_service.repository.BookingRepository;
+import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -28,6 +29,7 @@ public class BookingService {
         this.bookingMapper = bookingMapper;
     }
 
+    @Transactional
     public BookingResponse createBooking(BookingRequest request){
         Booking booking = bookingRepository.save(bookingMapper.initateBooking(request));
 

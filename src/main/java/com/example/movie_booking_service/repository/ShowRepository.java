@@ -16,7 +16,7 @@ public interface ShowRepository extends JpaRepository<Show, Long> {
 
     @Query("""
             select s 
-            from show s 
+            from Show s 
             join s.movie m
             join s.screen sc
             join sc.theatre t
